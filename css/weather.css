@@ -1,0 +1,177 @@
+/* ==========================================================================
+   WEATHER STUDIO — Módulo Weather (Clima Geral)
+   ========================================================================== */
+
+.weather-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(16, 43, 76, 0.88) 0%, rgba(52, 136, 255, 0.28) 100%);
+  border: 1px solid rgba(89, 213, 242, 0.32);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+body.theme-light .weather-hero {
+  background: linear-gradient(135deg, #102B4C 0%, #2563EB 100%);
+  color: #FFFFFF;
+}
+
+body.theme-light .weather-hero .hero-meta,
+body.theme-light .weather-hero .hero-sub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-location {
+  font-size: 1.35rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.hero-temp-row {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.hero-temp {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hero-condition {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.hero-sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.hero-icon-wrap {
+  width: 128px;
+  height: 128px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hourly Forecast Strip */
+.hourly-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scroll-snap-type: x mandatory;
+}
+
+.hour-pill {
+  flex: 0 0 88px;
+  scroll-snap-align: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.hour-pill:hover,
+.hour-pill.now {
+  border-color: var(--accent-secondary);
+  background: var(--bg-card-elevated);
+  transform: translateY(-2px);
+}
+
+.hour-pill.now {
+  box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.hour-time {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hour-temp {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.hour-rain {
+  font-size: 0.72rem;
+  color: var(--accent-secondary);
+  font-weight: 600;
+}
+
+/* 7-Day Forecast Rows */
+.daily-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.daily-row {
+  display: grid;
+  grid-template-columns: 120px 44px 1fr 80px 110px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.daily-row:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+}
+
+.temp-bar-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(168, 181, 199, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.temp-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary), #F59E0B);
+}

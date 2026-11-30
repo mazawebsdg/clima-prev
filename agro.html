@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEATHER STUDIO — Agro Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/weather.css" />
+  <link rel="stylesheet" href="css/agro.css" />
+  <link rel="stylesheet" href="css/widgets.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>window.__WS_INITIAL_VIEW__ = 'agro';</script>
+</head>
+<body class="env-agro">
+  <div class="sidebar-overlay" id="ws-sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="ws-sidebar" aria-label="Menu principal">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>WEATHER STUDIO</h1>
+          <span>Agro Intelligence</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <button type="button" class="nav-item" data-view="overview">Visão geral</button>
+        <button type="button" class="nav-item" data-view="weather">Weather</button>
+        <button type="button" class="nav-item active" data-view="agro">Agro Intelligence</button>
+        <div class="nav-section-label">Previsão &amp; Monitoramento</div>
+        <button type="button" class="nav-item" data-view="hourly">Previsão por hora</button>
+        <button type="button" class="nav-item" data-view="daily">Previsão de 7 dias</button>
+        <button type="button" class="nav-item" data-view="rainfall">Chuva e precipitação</button>
+        <button type="button" class="nav-item" data-view="wind">Vento</button>
+        <button type="button" class="nav-item" data-view="soil">Solo e umidade</button>
+        <button type="button" class="nav-item" data-view="evapotranspiration">Evapotranspiração (ET0)</button>
+        <button type="button" class="nav-item" data-view="spraying">Janela de pulverização</button>
+        <div class="nav-section-label">Gestão &amp; Ferramentas</div>
+        <button type="button" class="nav-item" data-view="properties">Propriedades rurais</button>
+        <button type="button" class="nav-item" data-view="maps">Mapas</button>
+        <button type="button" class="nav-item" data-view="reports">Relatórios</button>
+        <button type="button" class="nav-item" data-view="widgets">Instalação de widgets</button>
+        <button type="button" class="nav-item" data-view="settings">Configurações</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html">Voltar à Visão Geral</a>
+      </div>
+    </aside>
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Abrir menu">☰</button>
+          <div class="search-container">
+            <div class="search-input-wrap">
+              <input type="search" id="ws-city-search" placeholder="Buscar cidade ou município..." autocomplete="off" />
+              <button type="button" class="geo-btn" id="btn-geolocate" title="Usar localização atual">⌖</button>
+            </div>
+            <div class="search-dropdown" id="ws-search-dropdown"></div>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <div class="location-pill"><span>📍</span><span id="topbar-location-text">Fazenda Santa Clara</span></div>
+          <span class="hide-tablet" id="topbar-datetime">--/-- --:--</span>
+          <span class="hide-tablet" id="topbar-last-update">Atualizando...</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="module-switcher">
+            <button type="button" class="module-switch-btn" data-env-switch="weather">Weather</button>
+            <button type="button" class="module-switch-btn active" data-env-switch="agro">Agro</button>
+          </div>
+          <button type="button" class="icon-btn" id="btn-refresh-now">↻</button>
+          <button type="button" class="icon-btn" id="btn-open-alerts">🔔<span class="alert-dot" id="topbar-alert-dot" style="display:none;"></span></button>
+          <button type="button" class="icon-btn" id="btn-toggle-theme">☀️</button>
+        </div>
+      </header>
+      <main class="content-area animate-in" id="ws-content"></main>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="ws-alerts-modal">
+    <div class="modal-panel">
+      <div class="ws-card-header">
+        <h3>Central de Alertas Meteorológicos</h3>
+        <button type="button" class="ws-btn ws-btn-secondary ws-btn-sm" id="btn-close-alerts">Fechar</button>
+      </div>
+      <div id="ws-alerts-modal-body"></div>
+    </div>
+  </div>
+  <div class="toast-container" id="ws-toast-container"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

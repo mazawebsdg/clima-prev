@@ -1,0 +1,70 @@
+/* ==========================================================================
+   WEATHER STUDIO — Construtor de Widgets & Guia de Incorporação
+   ========================================================================== */
+
+.widget-builder-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.widget-preview-stage {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(168, 181, 199, 0.05),
+    rgba(168, 181, 199, 0.05) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  border: 1px dashed var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  overflow: auto;
+}
+
+.widget-preview-frame {
+  border: none;
+  display: block;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.code-output-box {
+  background: #040B16;
+  color: #59D5F2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+.cms-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cms-tab-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+}
+
+.cms-tab-btn.active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
